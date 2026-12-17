@@ -1,22 +1,13 @@
 import os
 
-CHANNEL_ID = -69197763576019
 MAX_BOT_TOKEN = os.getenv("MAX_BOT_TOKEN") or os.getenv("MAX_TOKEN") or os.getenv("BOT_TOKEN")
 BOT_TOKEN = os.getenv("MAX_BOT_TOKEN") or os.getenv("MAX_TOKEN") or os.getenv("BOT_TOKEN")
 
 # --- ССЫЛКИ ---
-CHANNEL_URL = "https://max.ru/id3015041260_gos"
 SITE_URL = "https://olimpreserv1-30.ru/"
 FORM_URL = "https://pos.gosuslugi.ru/landing/"
 
 # --- ТЕКСТЫ ---
-TEXT_SUBSCRIBE = (
-    "Для того чтобы продолжить использовать бот, необходимо подписаться на канал\n"
-    "ГБУ ДО АО «СШОР №1».\n\n"
-    "Для этого нажмите «Открыть канал» или перейдите по ссылке:\n"
-    f"{CHANNEL_URL}\n\n"
-    "Затем вернитесь в чат-бот и нажмите «Я подписан»."
-)
 
 TEXT_WELCOME = (
     "Добро пожаловать в чат-бот ГБУ ДО АО «СШОР №1»!\n\n"
