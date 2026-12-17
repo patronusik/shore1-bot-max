@@ -3,11 +3,10 @@ from config import (
     TEXT_SUPPORT_MENU, SUPPORT_DATA, TEXT_CONTACTS, SITE_URL
 )
 from keyboards import (
-    main_menu_kb, back_to_menu_kb, subscribe_kb,
+    main_menu_kb, back_to_menu_kb,
     support_menu_kb, back_to_support_kb
 )
 from maxbot.types import InlineKeyboardMarkup, InlineKeyboardButton
-from handlers.start import is_user_subscribed
 
 
 def register(dp, bot):
@@ -28,23 +27,7 @@ def register(dp, bot):
 
         payload = cb.payload
 
-        if payload == "check_sub":
-            subscribed = await is_user_subscribed(user_id)
-            if subscribed:
-                await bot.send_message(
-                    user_id=user_id,
-                    text=TEXT_WELCOME,
-                    reply_markup=main_menu_kb,
-                    format="markdown"
-                )
-            else:
-                await bot.send_message(
-                    user_id=user_id,
-                    text="❌ Ты ещё не подписался на канал. Подпишись и нажми кнопку «Я подписался» ещё раз.",
-                    reply_markup=subscribe_kb
-                )
-
-        elif payload == "about":
+        if payload == "about":
             kb = InlineKeyboardMarkup(inline_keyboard=[
                 [InlineKeyboardButton(text="🌐 Перейти на сайт", url=SITE_URL)],
                 [InlineKeyboardButton(text="🏠 На главную", callback_data="back_to_menu")],
@@ -69,19 +52,19 @@ def register(dp, bot):
                                    reply_markup=back_to_menu_kb, format="markdown")
 
         # --- FAQ ---
-        elif payload == "support_menu":          
+        elif payload == "support_menu":
             await bot.send_message(
                 user_id=user_id,
                 text=TEXT_SUPPORT_MENU,
-                reply_markup=support_menu_kb,     
+                reply_markup=support_menu_kb,
                 format="markdown"
             )
 
-        elif payload in SUPPORT_DATA:            
+        elif payload in SUPPORT_DATA:
             await bot.send_message(
                 user_id=user_id,
                 text=SUPPORT_DATA[payload],
-                reply_markup=back_to_support_kb,  
+                reply_markup=back_to_support_kb,
                 format="markdown"
             )
 
@@ -90,4 +73,4 @@ def register(dp, bot):
                                    reply_markup=main_menu_kb, format="markdown")
 
         else:
-            print(f"UNHANDLED PAYLOAD: {payload}") 
+            print(f"UNHANDLED PAYLOAD: {payload}")
